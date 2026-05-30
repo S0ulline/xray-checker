@@ -71,8 +71,8 @@ type libXrayStreamSettings struct {
 	XhttpSettings       json.RawMessage             `json:"xhttpSettings"`
 	SplithttpSettings   json.RawMessage             `json:"splithttpSettings"`
 	HysteriaSettings    *libXrayHysteriaSettings    `json:"hysteriaSettings"`
-	Sockopt             *libXraySockopt              `json:"sockopt"`
-	FinalMask           *libXrayFinalMask            `json:"finalMask"`
+	Sockopt             *libXraySockopt             `json:"sockopt"`
+	FinalMask           *libXrayFinalMask           `json:"finalMask"`
 }
 
 type libXrayTlsSettings struct {
@@ -145,10 +145,10 @@ type libXrayFinalMask struct {
 }
 
 type libXrayQuicParams struct {
-	Congestion string          `json:"congestion"`
-	BrutalUp   string          `json:"brutalUp"`
-	BrutalDown string          `json:"brutalDown"`
-	UdpHop     *libXrayUdpHop  `json:"udpHop"`
+	Congestion string         `json:"congestion"`
+	BrutalUp   string         `json:"brutalUp"`
+	BrutalDown string         `json:"brutalDown"`
+	UdpHop     *libXrayUdpHop `json:"udpHop"`
 }
 
 type libXrayUdpHop struct {
@@ -511,7 +511,7 @@ func (p *Parser) fetchURLContent(source string) (*fetchResult, error) {
 	if err != nil {
 		return nil, err
 	}
-	req.Header.Set("User-Agent", "Xray-Checker")
+	req.Header.Set("User-Agent", "Happ/3.13.0")
 	req.Header.Set("Accept", "*/*")
 	req.Header.Set("X-Device-OS", "CheckerOS")
 	req.Header.Set("X-Ver-OS", config.Version)
